@@ -1,75 +1,69 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year Surprise</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#312e81,#111827 65%);color:white;text-align:center;min-height:100vh;padding:22px 48px 90px;overflow-x:hidden}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-.side{position:fixed;top:0;font-size:28px;line-height:1.6;z-index:2}.left{left:3px}.right{right:3px}
-main{position:relative;z-index:3}
-.rainbow{font-size:46px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8,#facc15);-webkit-background-clip:text;color:transparent;word-break:break-word}
-.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transform:translateY(20px);transition:1s;text-shadow:2px 2px #000}
-.show{opacity:1;transform:none}
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#312e81,#111827 65%);color:white;text-align:center;min-height:100vh;padding:22px 48px 90px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}.side{position:fixed;top:0;font-size:28px;line-height:1.6;z-index:2}.left{left:3px}.right{right:3px}main{position:relative;z-index:3}
+.rainbow{font-size:46px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8);-webkit-background-clip:text;color:transparent}
+.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:1s;text-shadow:2px 2px #000}.show{opacity:1}
 .gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}.red{color:#f87171}
 .card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px}
 input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}
 button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:#22c55e;color:white}
-.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px;animation:pulse 1s infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-.balloon{font-size:40px}
+.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="side left">🎁<br>✨<br>🎆<br>🔔<br>🎉<br>✨<br>🎁<br>🎆<br>🔔<br>🎉</div>
-<div class="side right">🎉<br>🔔<br>🎆<br>🎁<br>✨<br>🎉<br>🔔<br>🎆<br>🎁<br>✨</div>
+<div class="side left">🎁<br>✨<br>🎆<br>🔔<br>🎉<br>✨<br>🎁<br>🎆</div>
+<div class="side right">🎉<br>🔔<br>🎆<br>🎁<br>✨<br>🎉<br>🔔<br>🎆</div>
 <main>
-<div class="balloon">🎈🎊🎈</div>
-<div id="top"></div>
-<div id="gift"></div>
-<audio id="song" loop preload="auto" src="https://traffic.libsyn.com/blogrelations/auld-lang-syne-storynory.mp3"></audio>
-
+<div style="font-size:40px">🎈🎊🎈</div>
+<div id="headBox"></div>
+<div id="giftBox"></div>
+<audio id="song" loop src="https://traffic.libsyn.com/blogrelations/auld-lang-syne-storynory.mp3"></audio>
 <div class="card"><h2>Create Your Surprise</h2>
-<input id="name" placeholder="Your name, example JULIUS">
+<input id="nameBox" placeholder="Your name, example JULIUS">
 <button onclick="make()">Make My Link ✨</button>
-<p id="link" style="word-break:break-all"></p>
-<button id="share" style="display:none" onclick="shareWhatsApp()">Share with friends 💬</button></div>
+<p id="linkBox" style="word-break:break-all"></p>
+<button id="shareBtn" style="display:none" onclick="shareWhatsApp()">Share with friends 💬</button></div>
 <p>Built by Mitooma Web Company ❤️</p>
 </main>
 <script>
-let from=new URLSearchParams(location.search).get('n')||"JULIUS";
-top.innerHTML="<div class='rainbow'>"+from+"</div><p style='font-size:21px'>😳 sent you a surprise 😍</p><button class='big' onclick='openSurprise()'>🎁 OPEN SURPRISE 🎵</button>";
-
+var from=new URLSearchParams(location.search).get('n')||"JULIUS";
+document.getElementById('headBox').innerHTML="<div class='rainbow'>"+from+"</div><p style='font-size:21px'>😳 sent you a surprise 😍</p><button class='big' onclick='openSurprise()'>🎁 OPEN SURPRISE 🎵</button>";
 function openSurprise(){
-let s=document.getElementById('song');s.volume=1;s.play();
+document.getElementById('song').play();
 boom();setInterval(boom,2200);
 fireworks();setInterval(fireworks,1800);
-gift.innerHTML=
+document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
 "<p class='line green'>May God open new doors for you 🙏</p>"+
 "<p class='line blue'>May your pocket never be empty 💰</p>"+
 "<p class='line pink'>May sickness run away from your home ❤️</p>"+
 "<p class='line green'>May angels guard you day and night ✨</p>"+
-"<p class='line gold'>2026 is gone, 2027 is your year of success!</p>"+
-"<p class='line red'>I love you, Happy New Year!</p>"+
+"<p class='line gold'>2027 is your year of success!</p>"+
+"<p class='line red'>Happy New Year, I love you!</p>"+
 "<div class='rainbow'>"+from+"</div>";
-let lines=document.querySelectorAll('.line');
-lines.forEach((el,i)=>setTimeout(()=>el.classList.add('show'),i*1100));
+var lines=document.querySelectorAll('.line');
+lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*1000);});
 }
-let ctx;
+var ctx;
 function boom(){
 if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-let dur=1,buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=buf.getChannelData(0);
-for(let i=0;i<d.length;i++){let t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.25);}
-let src=ctx.createBufferSource();src.buffer=buf;
-let g=ctx.createGain();g.gain.value=.45;src.connect(g);g.connect(ctx.destination);src.start();
+var dur=1,buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.25);}
+var src=ctx.createBufferSource();src.buffer=buf;
+var g=ctx.createGain();g.gain.value=.4;src.connect(g);g.connect(ctx.destination);src.start();
 }
 function fireworks(){
-let cv=document.getElementById('c'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;let p=[];
-for(let b=0;b<6;b++){let cx=Math.random()*cv.width,cy=Math.random()*cv.height*.55+70;
-for(let i=0;i<60;i++){let a=Math.random()*7,sp=Math.random()*6+2;p.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:"hsl("+Math.random()*360+",100%,65%)",life:80});}}
-let t=setInterval(()=>{x.clearRect(0,0,cv.width,cv.height);
-p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.05;o.life--;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,4,0,7);x.fill();});
-if(p[0].life<0)clearInterval(t);},30);
+var cv=document.getElementById('c'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;var p=[];
+for(var b=0;b<6;b++){var cx=Math.random()*cv.width,cy=Math.random()*cv.height*.55+70;
+for(var i=0;i<60;i++){var a=Math.random()*7,sp=Math.random()*6+2;p.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:"hsl("+Math.random()*360+",100%,65%)",life:80});}}
+var timer=setInterval(function(){x.clearRect(0,0,cv.width,cv.height);
+p.forEach(function(o){o.x+=o.vx;o.y+=o.vy;o.vy+=.05;o.life--;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,4,0,7);x.fill();});
+if(p[0].life<0)clearInterval(timer);},30);
 }
-let myLink="";
-function make(){let n=document.getElementById('name').value.trim().toUpperCase();if(!n){alert("Write your name");return;}
+var myLink="";
+function make(){var n=document.getElementById('nameBox').value.trim().toUpperCase();if(!n){alert("Write your name");return;}
 myLink=location.origin+location.pathname+"?n="+encodeURIComponent(n);
-link.innerHTML="<b>Your link:</b><br>"+myLink;share.style.display="block";}
-function shareWhatsApp(){let n=document.getElementById('name').value.trim().toUpperCase();
-window.open("https://wa.me/?text="+encodeURIComponent("😳 Have you seen this??\n*"+n+"* sent you a surprise message 😍\n💁 Open this\n👇👇\n"+myLink));}
+document.getElementById('linkBox').innerHTML="<b>Your link:</b><br>"+myLink;
+document.getElementById('shareBtn').style.display="block";}
+function shareWhatsApp(){var n=document.getElementById('nameBox').value.trim().toUpperCase();
+window.open("https://wa.me/?text="+encodeURIComponent("😳 Have you seen this??\n*"+n+"* sent you a surprise 😍\n👇👇\n"+myLink));}
 </script></body></html>
