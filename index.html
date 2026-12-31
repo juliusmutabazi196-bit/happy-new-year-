@@ -1,33 +1,30 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year 2027</title><style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:white;text-align:center;min-height:100vh;padding:22px 52px 90px;background:radial-gradient(circle at 15% 20%,#7c2d12,transparent 28%),radial-gradient(circle at 85% 20%,#831843,transparent 28%),radial-gradient(circle at top,#1e3a8a,#020617 70%)}
-body:before{content:"";position:fixed;inset:0;border:8px solid transparent;border-image:linear-gradient(90deg,gold,red,purple,blue,gold) 1;animation:shine 1s infinite;pointer-events:none;z-index:10}
-@keyframes shine{50%{filter:hue-rotate(180deg) brightness(2)}}
+body{margin:0;font-family:Arial;color:white;text-align:center;min-height:100vh;padding:22px 52px 90px;background:radial-gradient(circle at top,#1e3a8a,#020617 70%)}
+body:before{content:"";position:fixed;inset:0;border:6px solid gold;pointer-events:none;z-index:10}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-.side{position:fixed;top:0;z-index:2;display:flex;flex-direction:column;gap:18px}
-.left{left:5px}.right{right:5px}
-.side span{font-size:34px;text-shadow:0 0 16px gold;animation:dance .7s infinite alternate ease-in-out}
-.side span:nth-child(2n){animation-delay:.2s}.side span:nth-child(3n){animation-delay:.4s}
-@keyframes dance{from{transform:translateY(-8px) rotate(-15deg) scale(.9)}to{transform:translateY(14px) rotate(15deg) scale(1.3);filter:brightness(2.5)}}
+.side{position:fixed;top:0;z-index:2;display:flex;flex-direction:column;gap:20px}
+.left{left:6px}.right{right:6px}
+.side span{font-size:30px;animation:dance .8s infinite alternate ease-in-out}
+.side span:nth-child(2n){animation-delay:.25s}
+@keyframes dance{from{transform:translateY(-6px) scale(.95)}to{transform:translateY(12px) scale(1.2)}}
 main{position:relative;z-index:3}
-.year{font-size:72px;font-weight:900;color:#facc15;text-shadow:0 0 12px #f59e0b,0 0 35px #f59e0b,3px 3px #92400e;letter-spacing:3px}
-.rainbow{font-size:48px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8,#facc15);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rm 2s linear infinite}
-@keyframes rm{to{background-position:200%}}
-.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:1s;text-shadow:2px 2px #000,0 0 14px currentColor}.show{opacity:1}
+.year{font-size:72px;font-weight:900;color:#facc15;text-shadow:0 0 18px #f59e0b}
+.rainbow{font-size:48px;font-weight:900;color:#f472b6;text-shadow:0 0 12px #db2777}
+.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:opacity .8s}.show{opacity:1}
 .gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}.red{color:#f87171}
-.card{background:rgba(255,255,255,.96);color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px;border:5px solid gold}
+.card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px;border:5px solid gold}
 input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}
 button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:#22c55e;color:white}
-.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px;animation:pulse 1s infinite;box-shadow:0 0 25px #f59e0b}
-@keyframes pulse{50%{transform:scale(1.07)}}
+.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="side left"><span>🎆</span><span>✨</span><span>🎇</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎆</span><span>⭐</span><span>🎇</span><span>🎉</span></div>
-<div class="side right"><span>🎇</span><span>⭐</span><span>🎆</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎇</span><span>✨</span><span>🎆</span><span>🎉</span></div>
+<div class="side left"><span>🎆</span><span>✨</span><span>🎇</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎆</span><span>⭐</span></div>
+<div class="side right"><span>🎇</span><span>⭐</span><span>🎆</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎇</span><span>✨</span></div>
 <main>
 <div class="year">2027</div>
 <div id="headBox"></div><div id="giftBox"></div>
-<audio id="song" loop src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
+<audio id="song" loop preload="none" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
 <div class="card"><h2>Create Your Surprise</h2>
 <input id="nameBox" placeholder="Your name, example JULIUS">
 <button onclick="make()">Make My Link ✨</button>
@@ -38,9 +35,11 @@ button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-
 <script>
 var from=new URLSearchParams(location.search).get('n')||"JULIUS";
 document.getElementById('headBox').innerHTML="<div class='rainbow'>"+from+"</div><p style='font-size:21px'>😳 sent you a surprise 😍</p><button class='big' onclick='openSurprise()'>🎁 OPEN SURPRISE 🎵</button>";
+var started=false;
 function openSurprise(){
-var s=document.getElementById('song');s.volume=1;s.play();
-boom();setInterval(boom,2200);fireworks();setInterval(fireworks,1500);
+if(started)return;started=true;
+document.getElementById('song').play();
+startFireworks();
 document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
 "<p class='line green'>May God open new doors for you 🙏</p>"+
@@ -51,40 +50,46 @@ document.getElementById('giftBox').innerHTML=
 "<p class='line red'>Happy New Year, I love you!</p>"+
 "<div class='rainbow'>"+from+"</div>";
 var lines=document.querySelectorAll('.line');
-lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*1000);});
+lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*900);});
+}
+var cv=document.getElementById('c'),x=cv.getContext('2d'),parts=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+function launch(){
+var colors=["#facc15","#22c55e","#f97316","#ef4444","#ffffff"];
+var cx=Math.random()<.5?cv.width*.16:cv.width*.84;
+var cy=cv.height*.16,col=colors[Math.floor(Math.random()*colors.length)];
+for(var i=0;i<45;i++){
+var a=(i/45)*Math.PI*2,sp=Math.random()*3.5+2.5;
+parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:col,life:55});
+}
+boom();
+}
+function startFireworks(){
+launch();setInterval(launch,2600);
+function frame(){
+x.clearRect(0,0,cv.width,cv.height);
+x.lineWidth=3;
+parts=parts.filter(function(o){return o.life>0;});
+parts.forEach(function(o){
+var px=o.x,py=o.y;
+o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.life--;
+x.strokeStyle=o.c;
+x.beginPath();x.moveTo(px-o.vx*2,py-o.vy*2);x.lineTo(o.x,o.y);x.stroke();
+});
+requestAnimationFrame(frame);
+}
+frame();
 }
 var ctx;
 function boom(){
+try{
 if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-var buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.25);}
+var buf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*(1-t)*.5;}
 var src=ctx.createBufferSource();src.buffer=buf;
-var g=ctx.createGain();g.gain.value=.3;src.connect(g);g.connect(ctx.destination);src.start();
-}
-function fireworks(){
-var cv=document.getElementById('c'),x=cv.getContext('2d');
-cv.width=innerWidth;cv.height=innerHeight;
-var p=[],colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#ffffff"];
-var spots=[[cv.width*.14,cv.height*.14],[cv.width*.86,cv.height*.14],[cv.width*.5,cv.height*.1],[Math.random()*cv.width,Math.random()*cv.height*.4+60]];
-spots.forEach(function(s,si){
-var col=colors[si%colors.length];
-for(var i=0;i<110;i++){
-var a=(i/110)*Math.PI*2+Math.random()*.1;
-var sp=Math.random()*5+4;
-p.push({x:s[0],y:s[1],px:s[0],py:s[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.4?col:colors[Math.floor(Math.random()*colors.length)],life:95});
-}
-});
-var timer=setInterval(function(){
-x.fillStyle="rgba(2,6,23,0.18)";x.fillRect(0,0,cv.width,cv.height);
-p.forEach(function(o){
-o.px=o.x;o.py=o.y;
-o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.vx*=.985;o.vy*=.985;o.life--;
-x.strokeStyle=o.c;x.lineWidth=3;x.shadowColor=o.c;x.shadowBlur=16;
-x.beginPath();x.moveTo(o.px-o.vx*3,o.py-o.vy*3);x.lineTo(o.x,o.y);x.stroke();
-if(Math.random()>.7){x.fillStyle="#fff";x.beginPath();x.arc(o.x,o.y,2,0,7);x.fill();}
-});
-if(p[0].life<0){clearInterval(timer);x.clearRect(0,0,cv.width,cv.height);}
-},30);
+var g=ctx.createGain();g.gain.value=.25;src.connect(g);g.connect(ctx.destination);src.start();
+}catch(e){}
 }
 var myLink="";
 function make(){var n=document.getElementById('nameBox').value.trim().toUpperCase();if(!n){alert("Write your name");return;}
