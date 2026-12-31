@@ -1,22 +1,30 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#312e81,#111827 65%);color:white;text-align:center;min-height:100vh;padding:22px 48px 90px}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:1}.side{position:fixed;top:0;font-size:28px;line-height:1.6;z-index:2}.left{left:3px}.right{right:3px}main{position:relative;z-index:3}
-.rainbow{font-size:46px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8);-webkit-background-clip:text;color:transparent}
-.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:1s;text-shadow:2px 2px #000}.show{opacity:1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:radial-gradient(circle at top,#312e81,#111827 65%);color:white;text-align:center;min-height:100vh;padding:22px 52px 90px}
+body:before{content:"";position:fixed;inset:0;border:8px solid transparent;border-image:linear-gradient(90deg,red,orange,yellow,green,blue,purple,red) 1;animation:shine 1s infinite;pointer-events:none;z-index:10}
+@keyframes shine{0%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(180deg) brightness(2)}100%{filter:hue-rotate(360deg) brightness(1)}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+.side{position:fixed;top:-20px;font-size:30px;line-height:1.7;z-index:2;text-shadow:0 0 12px gold;animation:move 1.2s infinite alternate ease-in-out}
+.left{left:6px}.right{right:6px;animation-delay:.6s}
+@keyframes move{from{transform:translateY(0) scale(1);filter:brightness(1)}to{transform:translateY(28px) scale(1.18);filter:brightness(2.2)}}
+main{position:relative;z-index:3}
+.rainbow{font-size:48px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8,#facc15);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rainbowMove 2s linear infinite}
+@keyframes rainbowMove{to{background-position:200%}}
+.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:1s;text-shadow:2px 2px #000,0 0 14px currentColor}.show{opacity:1}
 .gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}.red{color:#f87171}
-.card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px}
+.card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px;border:5px solid gold;animation:shine 1.5s infinite}
 input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}
 button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:#22c55e;color:white}
-.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px}
+.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="side left">🎁<br>✨<br>🎆<br>🔔<br>🎉<br>✨<br>🎁<br>🎆</div>
-<div class="side right">🎉<br>🔔<br>🎆<br>🎁<br>✨<br>🎉<br>🔔<br>🎆</div>
+<div class="side left">🎁<br>✨<br>🎆<br>🔔<br>🎉<br>✨<br>🎁<br>🎆<br>🔔<br>🎉</div>
+<div class="side right">🎉<br>🔔<br>🎆<br>🎁<br>✨<br>🎉<br>🔔<br>🎆<br>🎁<br>✨</div>
 <main>
 <div style="font-size:40px">🎈🎊🎈</div>
-<div id="headBox"></div>
-<div id="giftBox"></div>
-<audio id="song" loop src="https://traffic.libsyn.com/blogrelations/auld-lang-syne-storynory.mp3"></audio>
+<div id="headBox"></div><div id="giftBox"></div>
+<audio id="song" loop src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
 <div class="card"><h2>Create Your Surprise</h2>
 <input id="nameBox" placeholder="Your name, example JULIUS">
 <button onclick="make()">Make My Link ✨</button>
@@ -29,8 +37,7 @@ var from=new URLSearchParams(location.search).get('n')||"JULIUS";
 document.getElementById('headBox').innerHTML="<div class='rainbow'>"+from+"</div><p style='font-size:21px'>😳 sent you a surprise 😍</p><button class='big' onclick='openSurprise()'>🎁 OPEN SURPRISE 🎵</button>";
 function openSurprise(){
 document.getElementById('song').play();
-boom();setInterval(boom,2200);
-fireworks();setInterval(fireworks,1800);
+boom();setInterval(boom,2200);fireworks();setInterval(fireworks,1800);
 document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
 "<p class='line green'>May God open new doors for you 🙏</p>"+
@@ -46,10 +53,10 @@ lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*1
 var ctx;
 function boom(){
 if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-var dur=1,buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=buf.getChannelData(0);
+var buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=buf.getChannelData(0);
 for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.25);}
 var src=ctx.createBufferSource();src.buffer=buf;
-var g=ctx.createGain();g.gain.value=.4;src.connect(g);g.connect(ctx.destination);src.start();
+var g=ctx.createGain();g.gain.value=.35;src.connect(g);g.connect(ctx.destination);src.start();
 }
 function fireworks(){
 var cv=document.getElementById('c'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;var p=[];
