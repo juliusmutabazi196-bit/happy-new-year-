@@ -1,26 +1,31 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year 2027</title><style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:white;text-align:center;min-height:100vh;padding:22px 52px 90px;background:radial-gradient(circle at top,#1e3a8a,#020617 70%)}
-body:before{content:"";position:fixed;inset:0;border:6px solid gold;pointer-events:none;z-index:10}
+body{margin:0;font-family:Arial;color:white;text-align:center;min-height:100vh;padding:22px 52px 90px;background:radial-gradient(circle at 15% 20%,#7c2d12,transparent 28%),radial-gradient(circle at 85% 20%,#831843,transparent 28%),radial-gradient(circle at top,#1e3a8a,#020617 70%)}
+body:before{content:"";position:fixed;inset:0;border:7px solid gold;pointer-events:none;z-index:10;animation:borderBlink 1s infinite}
+@keyframes borderBlink{50%{border-color:#f472b6}}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-.side{position:fixed;top:0;z-index:2;display:flex;flex-direction:column;gap:20px}
+.side{position:fixed;top:0;z-index:2;display:flex;flex-direction:column;gap:18px}
 .left{left:6px}.right{right:6px}
-.side span{font-size:30px;animation:dance .8s infinite alternate ease-in-out}
-.side span:nth-child(2n){animation-delay:.25s}
-@keyframes dance{from{transform:translateY(-6px) scale(.95)}to{transform:translateY(12px) scale(1.2)}}
+.side span{font-size:32px;animation:dance .7s infinite alternate ease-in-out}
+.side span:nth-child(2n){animation-delay:.2s}.side span:nth-child(3n){animation-delay:.4s}
+@keyframes dance{from{transform:translateY(-8px) rotate(-12deg) scale(.95)}to{transform:translateY(14px) rotate(12deg) scale(1.25)}}
 main{position:relative;z-index:3}
-.year{font-size:72px;font-weight:900;color:#facc15;text-shadow:0 0 18px #f59e0b}
-.rainbow{font-size:48px;font-weight:900;color:#f472b6;text-shadow:0 0 12px #db2777}
-.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0;transition:opacity .8s}.show{opacity:1}
+.year{font-size:72px;font-weight:900;color:#facc15;text-shadow:0 0 18px #f59e0b,0 0 35px #f59e0b;animation:blink 1s infinite}
+.rainbow{font-size:48px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8,#facc15);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rm 2s linear infinite}
+@keyframes rm{to{background-position:200%}}
+.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0}
+.show{opacity:1;animation:blink 1.1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 .gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}.red{color:#f87171}
 .card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px;border:5px solid gold}
 input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}
 button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:#22c55e;color:white}
-.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px}
+.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px;animation:pulse 1s infinite;box-shadow:0 0 25px #f59e0b}
+@keyframes pulse{50%{transform:scale(1.07)}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="side left"><span>🎆</span><span>✨</span><span>🎇</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎆</span><span>⭐</span></div>
-<div class="side right"><span>🎇</span><span>⭐</span><span>🎆</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎇</span><span>✨</span></div>
+<div class="side left"><span>🎆</span><span>✨</span><span>🎇</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎆</span><span>⭐</span><span>🎇</span></div>
+<div class="side right"><span>🎇</span><span>⭐</span><span>🎆</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎇</span><span>✨</span><span>🎆</span></div>
 <main>
 <div class="year">2027</div>
 <div id="headBox"></div><div id="giftBox"></div>
@@ -56,26 +61,30 @@ var cv=document.getElementById('c'),x=cv.getContext('2d'),parts=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
 function launch(){
-var colors=["#facc15","#22c55e","#f97316","#ef4444","#ffffff"];
-var cx=Math.random()<.5?cv.width*.16:cv.width*.84;
-var cy=cv.height*.16,col=colors[Math.floor(Math.random()*colors.length)];
-for(var i=0;i<45;i++){
-var a=(i/45)*Math.PI*2,sp=Math.random()*3.5+2.5;
-parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:col,life:55});
+var colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#ffffff"];
+var spots=[[cv.width*.15,cv.height*.15],[cv.width*.85,cv.height*.15]];
+spots.forEach(function(s,si){
+var col=colors[Math.floor(Math.random()*colors.length)];
+for(var i=0;i<75;i++){
+var a=(i/75)*Math.PI*2+Math.random()*.08;
+var sp=Math.random()*4.5+3;
+parts.push({x:s[0],y:s[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.35?col:colors[Math.floor(Math.random()*colors.length)],life:70});
 }
+});
 boom();
 }
 function startFireworks(){
-launch();setInterval(launch,2600);
+launch();setInterval(launch,2100);
 function frame(){
-x.clearRect(0,0,cv.width,cv.height);
-x.lineWidth=3;
+x.fillStyle="rgba(2,6,23,0.22)";x.fillRect(0,0,cv.width,cv.height);
+x.lineWidth=3;x.lineCap="round";
 parts=parts.filter(function(o){return o.life>0;});
 parts.forEach(function(o){
 var px=o.x,py=o.y;
-o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.life--;
+o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.vx*=.99;o.life--;
 x.strokeStyle=o.c;
-x.beginPath();x.moveTo(px-o.vx*2,py-o.vy*2);x.lineTo(o.x,o.y);x.stroke();
+x.beginPath();x.moveTo(px-o.vx*3,py-o.vy*3);x.lineTo(o.x,o.y);x.stroke();
+if(o.life%12==0){x.fillStyle="#fff";x.beginPath();x.arc(o.x,o.y,2,0,7);x.fill();}
 });
 requestAnimationFrame(frame);
 }
@@ -85,10 +94,10 @@ var ctx;
 function boom(){
 try{
 if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-var buf=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*(1-t)*.5;}
+var buf=ctx.createBuffer(1,ctx.sampleRate*.6,ctx.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.3);}
 var src=ctx.createBufferSource();src.buffer=buf;
-var g=ctx.createGain();g.gain.value=.25;src.connect(g);g.connect(ctx.destination);src.start();
+var g=ctx.createGain();g.gain.value=.3;src.connect(g);g.connect(ctx.destination);src.start();
 }catch(e){}
 }
 var myLink="";
