@@ -60,7 +60,6 @@ main{position:relative;z-index:3}
 <p class="msg">💪 2027 is not coming to break you, it is coming to build you.<br>Walk boldly, pray hard, work smart.<br>Your tears of yesterday will become testimonies tomorrow. ✨</p>
 <div id="nameAgain"></div>
 </main>
-<audio id="song" loop preload="none" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
 <div class="bottom">
 <input id="nameBox" placeholder="👉 Enter your name here...">
 <button onclick="go()">👉 GO</button>
@@ -82,7 +81,7 @@ if(started)return;started=true;
 document.getElementById('door').classList.add('open');
 document.getElementById('touch').style.opacity=0;
 setTimeout(function(){document.getElementById('door').style.display='none';document.getElementById('touch').style.display='none';},1400);
-document.getElementById('song').play();
+playNewYear();
 startFireworks();
 document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
@@ -92,13 +91,35 @@ document.getElementById('giftBox').innerHTML=
 var lines=document.querySelectorAll('.line');
 lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*900);});
 }
+var actx,mstep=0;
+function tone(freq,time,dur,vol,type){
+var o=actx.createOscillator(),g=actx.createGain();
+o.type=type||"triangle";o.frequency.value=freq;
+g.gain.setValueAtTime(0,time);
+g.gain.linearRampToValueAtTime(vol,time+0.03);
+g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+o.connect(g);g.connect(actx.destination);o.start(time);o.stop(time+dur+0.05);
+}
+function playNewYear(){
+audio();
+var melody=[392,523.25,523.25,523.25,659.25,587.33,523.25,587.33,659.25,523.25,523.25,659.25,587.33,493.88,440,392,392,523.25,523.25,523.25,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,392];
+var bass=[261.63,329.63,392,329.63];
+function stepFn(){
+var t=actx.currentTime+0.05;
+tone(melody[mstep%melody.length],t,0.55,0.34,"triangle");
+tone(melody[mstep%melody.length]*2,t,0.35,0.10,"sine");
+if(mstep%4==0)tone(bass[Math.floor(mstep/4)%bass.length],t,1.4,0.22,"sine");
+if(mstep%8==0)tone(1567.98,t,0.8,0.12,"sine");
+mstep++;
+}
+stepFn();setInterval(stepFn,420);
+}
 var cv=document.getElementById('c'),x=cv.getContext('2d'),rockets=[],parts=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
 var colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#38bdf8","#f472b6","#ffffff"];
 function launch(){
-var startX=cv.width*(0.15+Math.random()*0.7);
-rockets.push({x:startX,y:cv.height+10,vy:-(cv.height*0.014+Math.random()*3),targetY:cv.height*(0.12+Math.random()*0.25),c:colors[Math.floor(Math.random()*colors.length)]});
+rockets.push({x:cv.width*(0.15+Math.random()*0.7),y:cv.height+10,vy:-(cv.height*0.014+Math.random()*3),targetY:cv.height*(0.12+Math.random()*0.25),c:colors[Math.floor(Math.random()*colors.length)]});
 whistle();
 }
 function explode(r){
@@ -109,8 +130,7 @@ parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.3?r
 }
 }
 function startFireworks(){
-launch();setTimeout(launch,700);
-setInterval(launch,1400);
+launch();setTimeout(launch,700);setInterval(launch,1400);
 function frame(){
 x.fillStyle="rgba(0,0,0,0.20)";x.fillRect(0,0,cv.width,cv.height);
 x.lineCap="round";
@@ -119,7 +139,6 @@ r.y+=r.vy;r.vy+=0.08;
 x.strokeStyle="#fde68a";x.lineWidth=4;
 x.beginPath();x.moveTo(r.x,r.y+28);x.lineTo(r.x,r.y);x.stroke();
 x.fillStyle="#fff";x.beginPath();x.arc(r.x,r.y,4,0,7);x.fill();
-for(var i=0;i<3;i++){parts.push({x:r.x+(Math.random()-.5)*8,y:r.y+18,vx:(Math.random()-.5)*1,vy:2,c:"#f59e0b",life:18});}
 if(r.y<=r.targetY||r.vy>=-1){explode(r);return false;}
 return true;
 });
@@ -130,46 +149,29 @@ var px=o.x,py=o.y;
 o.x+=o.vx;o.y+=o.vy;o.vy+=.045;o.vx*=.99;o.life--;
 x.strokeStyle=o.c;
 x.beginPath();x.moveTo(px-o.vx*3,py-o.vy*3);x.lineTo(o.x,o.y);x.stroke();
-if(o.life%14==0){x.fillStyle="#fff";x.beginPath();x.arc(o.x,o.y,2,0,7);x.fill();}
 });
 requestAnimationFrame(frame);
 }
 frame();
 }
-var ctx;
-function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx;}
+function audio(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx;}
 function whistle(){
-try{
-var a=audio(),o=a.createOscillator(),g=a.createGain();
+try{var a=audio(),o=a.createOscillator(),g=a.createGain();
 o.type="sine";o.frequency.setValueAtTime(700,a.currentTime);
 o.frequency.exponentialRampToValueAtTime(1800,a.currentTime+0.9);
-g.gain.setValueAtTime(0.04,a.currentTime);
+g.gain.setValueAtTime(0.035,a.currentTime);
 g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.95);
-o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+1);
-}catch(e){}
+o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+1);}catch(e){}
 }
 function boom(){
-try{
-var a=audio(),dur=1.4,buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){
-var t=i/d.length;
-var crackle=Math.random()>0.985?1:0.18;
-d[i]=(Math.random()*2-1)*Math.pow(1-t,1.6)*crackle;
-}
+try{var a=audio(),dur=1.4,buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,1.6)*(Math.random()>0.985?1:0.18);}
 var src=a.createBufferSource();src.buffer=buf;
-var f=a.createBiquadFilter();f.type="lowpass";
-f.frequency.setValueAtTime(900,a.currentTime);
+var f=a.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(900,a.currentTime);
 f.frequency.exponentialRampToValueAtTime(90,a.currentTime+0.7);
-var g=a.createGain();g.gain.setValueAtTime(0.9,a.currentTime);
+var g=a.createGain();g.gain.setValueAtTime(0.75,a.currentTime);
 g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+dur);
-src.connect(f);f.connect(g);g.connect(a.destination);src.start();
-var o=a.createOscillator(),g2=a.createGain();
-o.type="sine";o.frequency.setValueAtTime(120,a.currentTime);
-o.frequency.exponentialRampToValueAtTime(38,a.currentTime+0.55);
-g2.gain.setValueAtTime(0.7,a.currentTime);
-g2.gain.exponentialRampToValueAtTime(0.01,a.currentTime+0.6);
-o.connect(g2);g2.connect(a.destination);o.start();o.stop(a.currentTime+0.65);
-}catch(e){}
+src.connect(f);f.connect(g);g.connect(a.destination);src.start();}catch(e){}
 }
 function go(){
 var n=document.getElementById('nameBox').value.trim().toUpperCase();
