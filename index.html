@@ -9,11 +9,11 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
 .panel:after{content:"✨ 🎆 ✨";position:absolute;bottom:12%;left:0;right:0;font-size:34px;text-align:center}
 .knob{position:absolute;top:56%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#facc15,#b45309);box-shadow:0 0 18px gold;z-index:2}
 .leftDoor .knob{right:16px}.rightDoor .knob{left:16px}
-#door.open .leftDoor{transform:translateX(-105%) rotateY(35deg)}
-#door.open .rightDoor{transform:translateX(105%) rotateY(-35deg)}
+#door.open .leftDoor{transform:translateX(-105%)}
+#door.open .rightDoor{transform:translateX(105%)}
 #touch{position:fixed;top:8px;left:0;right:0;z-index:51;text-align:center;pointer-events:none;transition:opacity .5s}
 #touch h1{color:white;font-size:38px;margin:0;text-shadow:0 0 14px #db2777,2px 2px #000;animation:pop .6s infinite alternate}
-.arrow{font-size:58px;color:#facc15;animation:pop .5s infinite alternate;line-height:1;text-shadow:0 0 16px gold}
+.arrow{font-size:58px;color:#facc15;animation:pop .5s infinite alternate;line-height:1}
 .gift{font-size:105px;position:relative;display:inline-block;animation:shake .5s infinite alternate;filter:drop-shadow(0 0 18px gold)}
 .badge{position:absolute;top:-8px;right:-8px;background:#db2777;color:white;font-size:26px;width:42px;height:42px;line-height:42px;border-radius:50%;border:3px solid white}
 @keyframes shake{from{transform:rotate(-6deg)}to{transform:rotate(6deg) scale(1.12)}}
@@ -92,45 +92,83 @@ document.getElementById('giftBox').innerHTML=
 var lines=document.querySelectorAll('.line');
 lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*900);});
 }
-var cv=document.getElementById('c'),x=cv.getContext('2d'),parts=[];
+var cv=document.getElementById('c'),x=cv.getContext('2d'),rockets=[],parts=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
+var colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#38bdf8","#f472b6","#ffffff"];
 function launch(){
-var colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#ffffff"];
-[[cv.width*.15,cv.height*.15],[cv.width*.85,cv.height*.15]].forEach(function(s){
-var col=colors[Math.floor(Math.random()*colors.length)];
-for(var i=0;i<75;i++){
-var a=(i/75)*Math.PI*2+Math.random()*.08,sp=Math.random()*4.5+3;
-parts.push({x:s[0],y:s[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.35?col:colors[Math.floor(Math.random()*colors.length)],life:70});
+var startX=cv.width*(0.15+Math.random()*0.7);
+rockets.push({x:startX,y:cv.height+10,vy:-(cv.height*0.014+Math.random()*3),targetY:cv.height*(0.12+Math.random()*0.25),c:colors[Math.floor(Math.random()*colors.length)]});
+whistle();
 }
-});
+function explode(r){
 boom();
+for(var i=0;i<85;i++){
+var a=(i/85)*Math.PI*2+Math.random()*.08,sp=Math.random()*4.8+2.8;
+parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.3?r.c:colors[Math.floor(Math.random()*colors.length)],life:75});
+}
 }
 function startFireworks(){
-launch();setInterval(launch,2100);
+launch();setTimeout(launch,700);
+setInterval(launch,1400);
 function frame(){
-x.fillStyle="rgba(0,0,0,0.22)";x.fillRect(0,0,cv.width,cv.height);
-x.lineWidth=3;x.lineCap="round";
+x.fillStyle="rgba(0,0,0,0.20)";x.fillRect(0,0,cv.width,cv.height);
+x.lineCap="round";
+rockets=rockets.filter(function(r){
+r.y+=r.vy;r.vy+=0.08;
+x.strokeStyle="#fde68a";x.lineWidth=4;
+x.beginPath();x.moveTo(r.x,r.y+28);x.lineTo(r.x,r.y);x.stroke();
+x.fillStyle="#fff";x.beginPath();x.arc(r.x,r.y,4,0,7);x.fill();
+for(var i=0;i<3;i++){parts.push({x:r.x+(Math.random()-.5)*8,y:r.y+18,vx:(Math.random()-.5)*1,vy:2,c:"#f59e0b",life:18});}
+if(r.y<=r.targetY||r.vy>=-1){explode(r);return false;}
+return true;
+});
 parts=parts.filter(function(o){return o.life>0;});
+x.lineWidth=3;
 parts.forEach(function(o){
 var px=o.x,py=o.y;
-o.x+=o.vx;o.y+=o.vy;o.vy+=.04;o.vx*=.99;o.life--;
+o.x+=o.vx;o.y+=o.vy;o.vy+=.045;o.vx*=.99;o.life--;
 x.strokeStyle=o.c;
 x.beginPath();x.moveTo(px-o.vx*3,py-o.vy*3);x.lineTo(o.x,o.y);x.stroke();
-if(o.life%12==0){x.fillStyle="#fff";x.beginPath();x.arc(o.x,o.y,2,0,7);x.fill();}
+if(o.life%14==0){x.fillStyle="#fff";x.beginPath();x.arc(o.x,o.y,2,0,7);x.fill();}
 });
 requestAnimationFrame(frame);
 }
 frame();
 }
 var ctx;
+function audio(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx;}
+function whistle(){
+try{
+var a=audio(),o=a.createOscillator(),g=a.createGain();
+o.type="sine";o.frequency.setValueAtTime(700,a.currentTime);
+o.frequency.exponentialRampToValueAtTime(1800,a.currentTime+0.9);
+g.gain.setValueAtTime(0.04,a.currentTime);
+g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.95);
+o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+1);
+}catch(e){}
+}
 function boom(){
 try{
-if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-var buf=ctx.createBuffer(1,ctx.sampleRate*.6,ctx.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.93?1:.3);}
-var src=ctx.createBufferSource();src.buffer=buf;
-var g=ctx.createGain();g.gain.value=.3;src.connect(g);g.connect(ctx.destination);src.start();
+var a=audio(),dur=1.4,buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){
+var t=i/d.length;
+var crackle=Math.random()>0.985?1:0.18;
+d[i]=(Math.random()*2-1)*Math.pow(1-t,1.6)*crackle;
+}
+var src=a.createBufferSource();src.buffer=buf;
+var f=a.createBiquadFilter();f.type="lowpass";
+f.frequency.setValueAtTime(900,a.currentTime);
+f.frequency.exponentialRampToValueAtTime(90,a.currentTime+0.7);
+var g=a.createGain();g.gain.setValueAtTime(0.9,a.currentTime);
+g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+dur);
+src.connect(f);f.connect(g);g.connect(a.destination);src.start();
+var o=a.createOscillator(),g2=a.createGain();
+o.type="sine";o.frequency.setValueAtTime(120,a.currentTime);
+o.frequency.exponentialRampToValueAtTime(38,a.currentTime+0.55);
+g2.gain.setValueAtTime(0.7,a.currentTime);
+g2.gain.exponentialRampToValueAtTime(0.01,a.currentTime+0.6);
+o.connect(g2);g2.connect(a.destination);o.start();o.stop(a.currentTime+0.65);
 }catch(e){}
 }
 function go(){
