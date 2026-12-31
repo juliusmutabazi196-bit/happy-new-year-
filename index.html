@@ -1,45 +1,64 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year 2027</title><style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:white;text-align:center;min-height:100vh;padding:22px 52px 90px;background:radial-gradient(circle at 15% 20%,#7c2d12,transparent 28%),radial-gradient(circle at 85% 20%,#831843,transparent 28%),radial-gradient(circle at top,#1e3a8a,#020617 70%)}
-body:before{content:"";position:fixed;inset:0;border:7px solid gold;pointer-events:none;z-index:10;animation:borderBlink 1s infinite}
-@keyframes borderBlink{50%{border-color:#f472b6}}
+body{margin:0;font-family:Arial Black,Arial;color:white;text-align:center;min-height:100vh;padding:18px 48px 110px;background:#000;overflow-x:hidden}
+body:before{content:"✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐";position:fixed;inset:0;font-size:18px;line-height:2.6;letter-spacing:28px;opacity:.7;pointer-events:none}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-.side{position:fixed;top:0;z-index:2;display:flex;flex-direction:column;gap:18px}
-.left{left:6px}.right{right:6px}
-.side span{font-size:32px;animation:dance .7s infinite alternate ease-in-out}
-.side span:nth-child(2n){animation-delay:.2s}.side span:nth-child(3n){animation-delay:.4s}
-@keyframes dance{from{transform:translateY(-8px) rotate(-12deg) scale(.95)}to{transform:translateY(14px) rotate(12deg) scale(1.25)}}
+.side{position:fixed;top:10px;z-index:2;display:flex;flex-direction:column;gap:22px;font-size:30px}
+.left{left:5px}.right{right:5px}
+.side span{animation:dance .7s infinite alternate}
+.side span:nth-child(2n){animation-delay:.25s}
+@keyframes dance{from{transform:translateY(-7px) rotate(-10deg)}to{transform:translateY(13px) rotate(10deg) scale(1.2)}}
 main{position:relative;z-index:3}
-.year{font-size:72px;font-weight:900;color:#facc15;text-shadow:0 0 18px #f59e0b,0 0 35px #f59e0b;animation:blink 1s infinite}
-.rainbow{font-size:48px;font-weight:900;background:linear-gradient(90deg,#facc15,#f472b6,#22c55e,#38bdf8,#facc15);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rm 2s linear infinite}
+.rainbow{font-size:42px;font-weight:900;line-height:1.15;background:linear-gradient(90deg,#facc15,#22c55e,#38bdf8,#f472b6,#f97316,#facc15);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rm 2s linear infinite}
 @keyframes rm{to{background-position:200%}}
-.line{font-size:28px;font-weight:900;line-height:1.4;opacity:0}
-.show{opacity:1;animation:blink 1.1s infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-.gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}.red{color:#f87171}
-.card{background:white;color:#111;border-radius:22px;padding:20px;margin:20px auto;max-width:460px;border:5px solid gold}
-input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}
-button{width:100%;padding:17px;margin-top:14px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:#22c55e;color:white}
-.big{background:linear-gradient(90deg,#f59e0b,#db2777);max-width:380px;animation:pulse 1s infinite;box-shadow:0 0 25px #f59e0b}
+.wish{font-family:Georgia,serif;font-style:italic;font-size:34px;color:#fde68a;margin:8px}
+#count{font-size:25px;line-height:1.35;color:#e0f2fe}
+#count b{color:#facc15;font-size:30px}
+.happy{font-size:58px;line-height:1.05;font-weight:900;margin:18px 0;text-shadow:3px 3px #000}
+.happy .b{color:#38bdf8}.happy .y{color:#facc15}.happy .p{color:#f472b6}
+.year{font-size:82px;font-weight:900;letter-spacing:4px;animation:blink 1s infinite}
+.year span:nth-child(1){color:#ef4444}.year span:nth-child(2){color:#facc15}.year span:nth-child(3){color:#22c55e}.year span:nth-child(4){color:#38bdf8}
+@keyframes blink{50%{opacity:.3}}
+.msg{font-size:27px;line-height:1.45;color:#fef3c7;margin:20px auto;max-width:520px}
+.line{font-size:26px;font-weight:900;opacity:0}
+.show{opacity:1;animation:blink 1.2s infinite}
+.gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}
+.big{padding:16px 24px;border:0;border-radius:40px;font-size:20px;font-weight:bold;background:linear-gradient(90deg,#f59e0b,#db2777);color:white;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#facc15;padding:8px;gap:8px}
+.bottom input{flex:1;padding:15px;font-size:17px;border:0;border-radius:8px;min-width:0}
+.bottom button{padding:15px 20px;border:0;border-radius:8px;background:#16a34a;color:white;font-size:18px;font-weight:bold}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="side left"><span>🎆</span><span>✨</span><span>🎇</span><span>⭐</span><span>🎉</span><span>✨</span><span>🎆</span><span>⭐</span><span>🎇</span></div>
-<div class="side right"><span>🎇</span><span>⭐</span><span>🎆</span><span>✨</span><span>🎉</span><span>⭐</span><span>🎇</span><span>✨</span><span>🎆</span></div>
+<div class="side left"><span>😊</span><span>🎈</span><span>⭐</span><span>🎁</span><span>🎆</span><span>🎈</span><span>⭐</span></div>
+<div class="side right"><span>🎁</span><span>⭐</span><span>😊</span><span>🎆</span><span>🎈</span><span>⭐</span><span>🎁</span></div>
 <main>
-<div class="year">2027</div>
-<div id="headBox"></div><div id="giftBox"></div>
-<audio id="song" loop preload="none" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
-<div class="card"><h2>Create Your Surprise</h2>
-<input id="nameBox" placeholder="Your name, example JULIUS">
-<button onclick="make()">Make My Link ✨</button>
-<p id="linkBox" style="word-break:break-all"></p>
-<button id="shareBtn" style="display:none" onclick="shareWhatsApp()">Share with friends 💬</button></div>
-<p>Built by Julius Web Developers ❤️</p>
+<div id="headBox"></div>
+<div class="wish">wishing you</div>
+<div id="count"></div>
+<div class="happy"><span class="b">Happy</span> <span class="y">New</span><br><span class="p">Year</span></div>
+<div class="year"><span>2</span><span>0</span><span>2</span><span>7</span></div>
+<button class="big" onclick="openSurprise()">🎁 OPEN SURPRISE 🎵</button>
+<div id="giftBox"></div>
+<p class="msg">May this New Year be full of surprises and cheers, simply because you deserved the best</p>
+<div id="nameAgain"></div>
 </main>
+<audio id="song" loop preload="none" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
+<div class="bottom">
+<input id="nameBox" placeholder="👉 Enter your name here...">
+<button onclick="go()">👉 GO</button>
+</div>
 <script>
 var from=new URLSearchParams(location.search).get('n')||"JULIUS";
-document.getElementById('headBox').innerHTML="<div class='rainbow'>"+from+"</div><p style='font-size:21px'>😳 sent you a surprise 😍</p><button class='big' onclick='openSurprise()'>🎁 OPEN SURPRISE 🎵</button>";
+document.getElementById('headBox').innerHTML="<div class='rainbow'>"+from+"</div>";
+document.getElementById('nameAgain').innerHTML="<div class='rainbow'>"+from+"</div>";
+function tick(){
+var target=new Date("2027-01-01T00:00:00"),now=new Date(),d=target-now;
+if(d<0)d=0;
+var days=Math.floor(d/86400000),hrs=Math.floor(d/3600000)%24,min=Math.floor(d/60000)%60,sec=Math.floor(d/1000)%60;
+document.getElementById('count').innerHTML="<b>"+days+"</b> days, <b>"+hrs+"</b> hrs,<br><b>"+min+"</b> minutes, <b>"+sec+"</b> seconds,<br>before";
+}
+tick();setInterval(tick,1000);
 var started=false;
 function openSurprise(){
 if(started)return;started=true;
@@ -49,11 +68,7 @@ document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
 "<p class='line green'>May God open new doors for you 🙏</p>"+
 "<p class='line blue'>May your pocket never be empty 💰</p>"+
-"<p class='line pink'>May sickness run away from your home ❤️</p>"+
-"<p class='line green'>May angels guard you day and night ✨</p>"+
-"<p class='line gold'>2027 is your year of success!</p>"+
-"<p class='line red'>Happy New Year, I love you!</p>"+
-"<div class='rainbow'>"+from+"</div>";
+"<p class='line pink'>May sickness run away from your home ❤️</p>";
 var lines=document.querySelectorAll('.line');
 lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*900);});
 }
@@ -62,12 +77,10 @@ function resize(){cv.width=innerWidth;cv.height=innerHeight;}
 resize();addEventListener('resize',resize);
 function launch(){
 var colors=["#facc15","#f59e0b","#22c55e","#f97316","#ef4444","#ffffff"];
-var spots=[[cv.width*.15,cv.height*.15],[cv.width*.85,cv.height*.15]];
-spots.forEach(function(s,si){
+[[cv.width*.15,cv.height*.15],[cv.width*.85,cv.height*.15]].forEach(function(s){
 var col=colors[Math.floor(Math.random()*colors.length)];
 for(var i=0;i<75;i++){
-var a=(i/75)*Math.PI*2+Math.random()*.08;
-var sp=Math.random()*4.5+3;
+var a=(i/75)*Math.PI*2+Math.random()*.08,sp=Math.random()*4.5+3;
 parts.push({x:s[0],y:s[1],vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,c:Math.random()>.35?col:colors[Math.floor(Math.random()*colors.length)],life:70});
 }
 });
@@ -76,7 +89,7 @@ boom();
 function startFireworks(){
 launch();setInterval(launch,2100);
 function frame(){
-x.fillStyle="rgba(2,6,23,0.22)";x.fillRect(0,0,cv.width,cv.height);
+x.fillStyle="rgba(0,0,0,0.22)";x.fillRect(0,0,cv.width,cv.height);
 x.lineWidth=3;x.lineCap="round";
 parts=parts.filter(function(o){return o.life>0;});
 parts.forEach(function(o){
@@ -100,11 +113,10 @@ var src=ctx.createBufferSource();src.buffer=buf;
 var g=ctx.createGain();g.gain.value=.3;src.connect(g);g.connect(ctx.destination);src.start();
 }catch(e){}
 }
-var myLink="";
-function make(){var n=document.getElementById('nameBox').value.trim().toUpperCase();if(!n){alert("Write your name");return;}
-myLink=location.origin+location.pathname+"?n="+encodeURIComponent(n);
-document.getElementById('linkBox').innerHTML="<b>Your link:</b><br>"+myLink;
-document.getElementById('shareBtn').style.display="block";}
-function shareWhatsApp(){var n=document.getElementById('nameBox').value.trim().toUpperCase();
-window.open("https://wa.me/?text="+encodeURIComponent("😳 Have you seen this??\n*"+n+"* sent you a surprise 😍\n👇👇\n"+myLink));}
+function go(){
+var n=document.getElementById('nameBox').value.trim().toUpperCase();
+if(!n){alert("Enter your name");return;}
+var link=location.origin+location.pathname+"?n="+encodeURIComponent(n);
+window.open("https://wa.me/?text="+encodeURIComponent("😳 Have you seen this??\n*"+n+"* sent you a surprise 😍\n👇👇\n"+link));
+}
 </script></body></html>
