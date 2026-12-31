@@ -3,21 +3,21 @@
 body{margin:0;font-family:Arial Black,Arial;color:white;text-align:center;min-height:100vh;padding:18px 48px 110px;background:#000;overflow-x:hidden}
 body:before{content:"✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐ ✨ ⭐";position:fixed;inset:0;font-size:18px;line-height:2.6;letter-spacing:28px;opacity:.7;pointer-events:none}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
-#door{position:fixed;inset:0;z-index:50;display:flex;cursor:pointer}
-.panel{flex:1;background:linear-gradient(90deg,#064e3b,#0f766e,#064e3b);border:4px solid #022c22;position:relative;transition:transform 1.2s ease}
-.panel:before{content:"";position:absolute;left:12%;right:12%;top:4%;height:62%;background:linear-gradient(#e0f2fe,#bae6fd);border:10px solid #065f46}
-.panel:after{content:"";position:absolute;left:14%;right:14%;bottom:5%;height:20%;background:linear-gradient(135deg,#065f46,#134e4a);border:6px solid #022c22}
-.handle{position:absolute;top:58%;width:10px;height:70px;background:gold;border-radius:10px;z-index:2}
-.leftDoor .handle{right:14px}.rightDoor .handle{left:14px}
-#door.open .leftDoor{transform:translateX(-105%)}
-#door.open .rightDoor{transform:translateX(105%)}
+#door{position:fixed;inset:0;z-index:50;display:flex;cursor:pointer;background:#1e1b4b}
+.panel{flex:1;position:relative;transition:transform 1.3s ease;border:5px solid #facc15;background:repeating-linear-gradient(90deg,#4c1d95 0 28px,#6d28d9 28px 56px,#312e81 56px 84px)}
+.panel:before{content:"⭐";position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:64px;width:120px;height:120px;line-height:120px;border-radius:50%;background:radial-gradient(circle,#fef9c3,#facc15);border:8px solid #f59e0b;box-shadow:0 0 35px gold}
+.panel:after{content:"✨ 🎆 ✨";position:absolute;bottom:12%;left:0;right:0;font-size:34px;text-align:center}
+.knob{position:absolute;top:56%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#facc15,#b45309);box-shadow:0 0 18px gold;z-index:2}
+.leftDoor .knob{right:16px}.rightDoor .knob{left:16px}
+#door.open .leftDoor{transform:translateX(-105%) rotateY(35deg)}
+#door.open .rightDoor{transform:translateX(105%) rotateY(-35deg)}
 #touch{position:fixed;top:8px;left:0;right:0;z-index:51;text-align:center;pointer-events:none;transition:opacity .5s}
-#touch h1{color:#facc15;font-size:42px;margin:0;text-shadow:2px 2px #000;animation:pop .6s infinite alternate}
-.arrow{font-size:64px;color:#f97316;animation:pop .5s infinite alternate;line-height:1}
-.gift{font-size:110px;position:relative;display:inline-block;animation:shake .5s infinite alternate}
-.badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:red;color:white;font-size:28px;width:44px;height:44px;line-height:44px;border-radius:50%}
-@keyframes shake{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.12)}}
-@keyframes pop{from{transform:translateY(0) scale(1)}to{transform:translateY(-14px) scale(1.08)}}
+#touch h1{color:white;font-size:38px;margin:0;text-shadow:0 0 14px #db2777,2px 2px #000;animation:pop .6s infinite alternate}
+.arrow{font-size:58px;color:#facc15;animation:pop .5s infinite alternate;line-height:1;text-shadow:0 0 16px gold}
+.gift{font-size:105px;position:relative;display:inline-block;animation:shake .5s infinite alternate;filter:drop-shadow(0 0 18px gold)}
+.badge{position:absolute;top:-8px;right:-8px;background:#db2777;color:white;font-size:26px;width:42px;height:42px;line-height:42px;border-radius:50%;border:3px solid white}
+@keyframes shake{from{transform:rotate(-6deg)}to{transform:rotate(6deg) scale(1.12)}}
+@keyframes pop{from{transform:translateY(0)}to{transform:translateY(-14px) scale(1.06)}}
 .side{position:fixed;top:10px;z-index:2;display:flex;flex-direction:column;gap:22px;font-size:30px}
 .left{left:5px}.right{right:5px}
 .side span{animation:dance .7s infinite alternate}
@@ -31,10 +31,10 @@ main{position:relative;z-index:3}
 #count b{color:#facc15;font-size:30px}
 .happy{font-size:58px;line-height:1.05;font-weight:900;margin:18px 0;text-shadow:3px 3px #000;animation:pop .7s infinite alternate}
 .happy .b{color:#38bdf8}.happy .y{color:#facc15}.happy .p{color:#f472b6}
-.year{font-size:82px;font-weight:900;letter-spacing:4px;animation:pop .6s infinite alternate}
+.year{font-size:82px;font-weight:900;letter-spacing:4px}
 .year span{display:inline-block;animation:pop .55s infinite alternate}
 .year span:nth-child(1){color:#ef4444}.year span:nth-child(2){color:#facc15;animation-delay:.15s}.year span:nth-child(3){color:#22c55e;animation-delay:.3s}.year span:nth-child(4){color:#38bdf8;animation-delay:.45s}
-.msg{font-size:27px;line-height:1.45;color:#fef3c7;margin:20px auto;max-width:520px;animation:pop 1.1s infinite alternate}
+.msg{font-size:26px;line-height:1.5;color:#fef3c7;margin:22px auto;max-width:540px;animation:pop 1.1s infinite alternate;background:rgba(255,255,255,.08);border:3px solid gold;border-radius:20px;padding:18px}
 .line{font-size:26px;font-weight:900;opacity:0}
 .show{opacity:1;animation:pop .65s infinite alternate}
 .gold{color:#facc15}.green{color:#4ade80}.blue{color:#7dd3fc}.pink{color:#f9a8d4}
@@ -43,10 +43,10 @@ main{position:relative;z-index:3}
 .bottom button{padding:15px 20px;border:0;border-radius:8px;background:#16a34a;color:white;font-size:18px;font-weight:bold}
 </style></head><body>
 <div id="door" onclick="openDoor()">
-<div class="panel leftDoor"><div class="handle"></div></div>
-<div class="panel rightDoor"><div class="handle"></div></div>
+<div class="panel leftDoor"><div class="knob"></div></div>
+<div class="panel rightDoor"><div class="knob"></div></div>
 </div>
-<div id="touch"><h1>Touch this</h1><div class="arrow">⬇</div><div class="gift">🎁<span class="badge">1</span></div></div>
+<div id="touch"><h1>Tap the gift 👇</h1><div class="arrow">⬇</div><div class="gift">🎁<span class="badge">1</span></div></div>
 <canvas id="c"></canvas>
 <div class="side left"><span>😊</span><span>🎈</span><span>⭐</span><span>🎁</span><span>🎆</span><span>🎈</span><span>⭐</span></div>
 <div class="side right"><span>🎁</span><span>⭐</span><span>😊</span><span>🎆</span><span>🎈</span><span>⭐</span><span>🎁</span></div>
@@ -57,7 +57,7 @@ main{position:relative;z-index:3}
 <div class="happy"><span class="b">Happy</span> <span class="y">New</span><br><span class="p">Year</span></div>
 <div class="year"><span>2</span><span>0</span><span>2</span><span>7</span></div>
 <div id="giftBox"></div>
-<p class="msg">May this New Year be full of surprises and cheers, simply because you deserved the best</p>
+<p class="msg">💪 2027 is not coming to break you, it is coming to build you.<br>Walk boldly, pray hard, work smart.<br>Your tears of yesterday will become testimonies tomorrow. ✨</p>
 <div id="nameAgain"></div>
 </main>
 <audio id="song" loop preload="none" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
@@ -81,7 +81,7 @@ function openDoor(){
 if(started)return;started=true;
 document.getElementById('door').classList.add('open');
 document.getElementById('touch').style.opacity=0;
-setTimeout(function(){document.getElementById('door').style.display='none';document.getElementById('touch').style.display='none';},1300);
+setTimeout(function(){document.getElementById('door').style.display='none';document.getElementById('touch').style.display='none';},1400);
 document.getElementById('song').play();
 startFireworks();
 document.getElementById('giftBox').innerHTML=
