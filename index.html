@@ -4,65 +4,60 @@
 <canvas id="c"></canvas>
 <div class="balloon">🎈🎉🎈✨🎈</div>
 <div id="surprise"></div>
-<div class="card">
-<h2>Create Your Surprise</h2>
-<p>Write your name, make link, send to friends</p>
-<input id="name" placeholder="Your name, example MUTABAZI">
+<div class="card"><h2>Create Your Surprise</h2><p>Write your name, make link, send to friends</p>
+<input id="name" placeholder="Your name, example JULIUS">
 <button onclick="make()">Make My Link ✨</button>
 <p id="link" style="word-break:break-all"></p>
-<button id="share" style="display:none" onclick="shareWhatsApp()">Send on WhatsApp 💬</button>
-</div>
+<button id="share" style="display:none" onclick="shareWhatsApp()">Send on WhatsApp 💬</button></div>
 <p>Built by Mitooma Web Company ❤️</p>
 <script>
 let from=new URLSearchParams(location.search).get('n');
 if(from){
-document.getElementById('surprise').innerHTML=
-"<h1>😳 Have You Seen This??</h1>"+
-"<p style='font-size:24px'><b>"+from+"</b> sent you a surprise 😍</p>"+
-"<button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>🎁 Open Surprise</button>"+
-"<div id='gift'></div>";
+surprise.innerHTML="<h1>😳 Have You Seen This??</h1><p style='font-size:24px'><b>"+from+"</b> sent you a surprise 😍</p><button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>🎁 Open Surprise</button><div id='gift'></div>";
 }else{
-document.getElementById('surprise').innerHTML="<h1>🎉 Happy New Year Surprise</h1><p>Send surprise to your friends</p><button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>▶ Play Music & Fireworks</button><div id='gift'></div>";
+surprise.innerHTML="<h1>🎉 Happy New Year Surprise</h1><p>Send surprise to your friends</p><button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>▶ Play Song & Fireworks</button><div id='gift'></div>";
 }
+let ctx;
 function openSurprise(){
-playMusic();fireworks();
-document.getElementById('gift').innerHTML=
-"<div class='card'><div class='balloon'>🎊🥳🎊</div>"+
-"<p class='gold blink'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
-"<p style='font-size:20px'>May God bless you with health, money, peace, love and success in 2027. 🙏✨</p>"+
-"<p style='font-size:22px'>❤️ From <b>"+(from||"MUTABAZI")+"</b> ❤️</p></div>";
+ctx=new (window.AudioContext||window.webkitAudioContext)();
+fireworkSound();setTimeout(fireworkSound,700);setTimeout(fireworkSound,1500);setTimeout(fireworkSound,2600);
+playSong();fireworks();setTimeout(fireworks,1800);
+gift.innerHTML="<div class='card'><div class='balloon'>🎊🥳🎊</div><p class='gold blink'>🎉 HAPPY NEW YEAR 2027 🎉</p><p style='font-size:20px'>May God bless you with health, money, peace, love and success in 2027. 🙏✨</p><p style='font-size:22px'>❤️ From <b>"+(from||"JULIUS")+"</b> ❤️</p></div>";
 }
-function playMusic(){
-let ctx=new (window.AudioContext||window.webkitAudioContext)();
-let notes=[523,523,523,659,784,784,659,587,523,587,659,523,392,523];
-notes.forEach((f,i)=>{
+function fireworkSound(){
+let dur=1.2,buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<d.length;i++){let t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(Math.random()>.92?1:.35);}
+let src=ctx.createBufferSource();src.buffer=buf;
+let f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(400,ctx.currentTime);f.frequency.exponentialRampToValueAtTime(4000,ctx.currentTime+.15);
+let g=ctx.createGain();g.gain.setValueAtTime(1,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+dur);
+src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();
+let o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(120,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(35,ctx.currentTime+.5);
+og.gain.setValueAtTime(.9,ctx.currentTime);og.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+.6);
+o.connect(og);og.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6);
+}
+function playSong(){
+let notes=[[392,.4],[523,.4],[523,.4],[523,.4],[659,.8],[587,.8],[523,.4],[587,.4],[659,.4],[523,.8],[523,.8],[659,.4],[784,.4],[784,.4],[784,.4],[880,.8],[784,.8],[659,.4],[587,.4],[523,.4],[587,.8],[523,1.2]];
+let time=ctx.currentTime+.3;
+notes.forEach(n=>{
+[0,12].forEach(semi=>{
 let o=ctx.createOscillator(),g=ctx.createGain();
-o.frequency.value=f;o.type="sine";o.connect(g);g.connect(ctx.destination);
-g.gain.setValueAtTime(.25,ctx.currentTime+i*.32);
-g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.32+.3);
-o.start(ctx.currentTime+i*.32);o.stop(ctx.currentTime+i*.32+.32);
-});
+o.type=semi?"sine":"triangle";o.frequency.value=n[0]*Math.pow(2,semi/12);
+g.gain.setValueAtTime(semi?.08:.22,time);g.gain.exponentialRampToValueAtTime(.001,time+n[1]);
+o.connect(g);g.connect(ctx.destination);o.start(time);o.stop(time+n[1]);
+});time+=n[1]*.92;});
 }
 function fireworks(){
-let cv=document.getElementById('c'),x=cv.getContext('2d');
-cv.width=innerWidth;cv.height=innerHeight;let p=[];
-for(let i=0;i<180;i++)p.push({x:Math.random()*cv.width,y:Math.random()*cv.height*.6,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,c:"hsl("+Math.random()*360+",100%,65%)",life:90});
+let cv=document.getElementById('c'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;let p=[];
+for(let b=0;b<5;b++){let cx=Math.random()*cv.width,cy=Math.random()*cv.height*.5+80;
+for(let i=0;i<60;i++){let a=Math.random()*7,s=Math.random()*6+2;p.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:"hsl("+Math.random()*360+",100%,65%)",life:80});}}
 let t=setInterval(()=>{x.clearRect(0,0,cv.width,cv.height);
-p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.05;o.life--;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,4,0,7);x.fill();});
+p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.06;o.life--;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,4,0,7);x.fill();});
 if(p[0].life<0)clearInterval(t);},30);
 }
 let myLink="";
-function make(){
-let n=nameInput().toUpperCase();
-if(!n){alert("Write your name first");return;}
+function make(){let n=document.getElementById('name').value.trim().toUpperCase();if(!n){alert("Write your name first");return;}
 myLink=location.origin+location.pathname+"?n="+encodeURIComponent(n);
-document.getElementById('link').innerHTML="<b>Your link:</b><br>"+myLink;
-document.getElementById('share').style.display="block";fireworks();
-}
-function nameInput(){return document.getElementById('name').value.trim();}
-function shareWhatsApp(){
-let n=nameInput().toUpperCase();
-let text="😳 Have you seen this??%0A*"+n+"* sent you a surprise message 😍%0A💁 Open this%0A👇👇%0A"+myLink;
-window.open("https://wa.me/?text="+text);
-}
+document.getElementById('link').innerHTML="<b>Your link:</b><br>"+myLink;share.style.display="block";}
+function shareWhatsApp(){let n=document.getElementById('name').value.trim().toUpperCase();
+window.open("https://wa.me/?text="+encodeURIComponent("😳 Have you seen this??\n*"+n+"* sent you a surprise message 😍\n💁 Open this\n👇👇\n"+myLink));}
 </script></body></html>
