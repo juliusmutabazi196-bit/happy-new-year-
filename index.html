@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surprise For You</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(135deg,#111827,#7c3aed,#db2777);color:white;text-align:center;min-height:100vh;padding:25px 16px;overflow-x:hidden}canvas{position:fixed;inset:0;pointer-events:none}h1{font-size:36px;text-shadow:2px 2px #000}.card{position:relative;background:white;color:#111;border-radius:22px;padding:24px;margin:18px auto;max-width:460px;box-shadow:0 10px 30px #0008}input{width:100%;padding:16px;font-size:18px;border:2px solid #ddd;border-radius:12px;text-align:center}button{width:100%;padding:16px;margin-top:14px;border:0;border-radius:12px;font-size:18px;font-weight:bold;background:#22c55e;color:white}.gold{color:#f59e0b;font-size:30px;font-weight:bold}.balloon{font-size:42px;animation:up 2s infinite alternate}@keyframes up{from{transform:translateY(8px)}to{transform:translateY(-14px)}}.blink{animation:blink 1s infinite}@keyframes blink{50%{opacity:.35}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="balloon">🎈🎉🎈✨🎈</div>
+<div id="surprise"></div>
+<div class="card">
+<h2>Create Your Surprise</h2>
+<p>Write your name, make link, send to friends</p>
+<input id="name" placeholder="Your name, example MUTABAZI">
+<button onclick="make()">Make My Link ✨</button>
+<p id="link" style="word-break:break-all"></p>
+<button id="share" style="display:none" onclick="shareWhatsApp()">Send on WhatsApp 💬</button>
+</div>
+<p>Built by Mitooma Web Company ❤️</p>
+<script>
+let from=new URLSearchParams(location.search).get('n');
+if(from){
+document.getElementById('surprise').innerHTML=
+"<h1>😳 Have You Seen This??</h1>"+
+"<p style='font-size:24px'><b>"+from+"</b> sent you a surprise 😍</p>"+
+"<button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>🎁 Open Surprise</button>"+
+"<div id='gift'></div>";
+}else{
+document.getElementById('surprise').innerHTML="<h1>🎉 Happy New Year Surprise</h1><p>Send surprise to your friends</p><button style='max-width:360px;background:#f59e0b' onclick='openSurprise()'>▶ Play Music & Fireworks</button><div id='gift'></div>";
+}
+function openSurprise(){
+playMusic();fireworks();
+document.getElementById('gift').innerHTML=
+"<div class='card'><div class='balloon'>🎊🥳🎊</div>"+
+"<p class='gold blink'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
+"<p style='font-size:20px'>May God bless you with health, money, peace, love and success in 2027. 🙏✨</p>"+
+"<p style='font-size:22px'>❤️ From <b>"+(from||"MUTABAZI")+"</b> ❤️</p></div>";
+}
+function playMusic(){
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let notes=[523,523,523,659,784,784,659,587,523,587,659,523,392,523];
+notes.forEach((f,i)=>{
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=f;o.type="sine";o.connect(g);g.connect(ctx.destination);
+g.gain.setValueAtTime(.25,ctx.currentTime+i*.32);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.32+.3);
+o.start(ctx.currentTime+i*.32);o.stop(ctx.currentTime+i*.32+.32);
+});
+}
+function fireworks(){
+let cv=document.getElementById('c'),x=cv.getContext('2d');
+cv.width=innerWidth;cv.height=innerHeight;let p=[];
+for(let i=0;i<180;i++)p.push({x:Math.random()*cv.width,y:Math.random()*cv.height*.6,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,c:"hsl("+Math.random()*360+",100%,65%)",life:90});
+let t=setInterval(()=>{x.clearRect(0,0,cv.width,cv.height);
+p.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.05;o.life--;x.fillStyle=o.c;x.beginPath();x.arc(o.x,o.y,4,0,7);x.fill();});
+if(p[0].life<0)clearInterval(t);},30);
+}
+let myLink="";
+function make(){
+let n=nameInput().toUpperCase();
+if(!n){alert("Write your name first");return;}
+myLink=location.origin+location.pathname+"?n="+encodeURIComponent(n);
+document.getElementById('link').innerHTML="<b>Your link:</b><br>"+myLink;
+document.getElementById('share').style.display="block";fireworks();
+}
+function nameInput(){return document.getElementById('name').value.trim();}
+function shareWhatsApp(){
+let n=nameInput().toUpperCase();
+let text="😳 Have you seen this??%0A*"+n+"* sent you a surprise message 😍%0A💁 Open this%0A👇👇%0A"+myLink;
+window.open("https://wa.me/?text="+text);
+}
+</script></body></html>
