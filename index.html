@@ -60,6 +60,7 @@ main{position:relative;z-index:3}
 <p class="msg">💪 2027 is not coming to break you, it is coming to build you.<br>Walk boldly, pray hard, work smart.<br>Your tears of yesterday will become testimonies tomorrow. ✨</p>
 <div id="nameAgain"></div>
 </main>
+<audio id="song" loop preload="auto" src="https://magictimekids.com/wp-content/uploads/2014/01/happy-new-year-4.mp3"></audio>
 <div class="bottom">
 <input id="nameBox" placeholder="👉 Enter your name here...">
 <button onclick="go()">👉 GO</button>
@@ -78,10 +79,10 @@ tick();setInterval(tick,1000);
 var started=false;
 function openDoor(){
 if(started)return;started=true;
+var s=document.getElementById('song');s.volume=1;s.play();
 document.getElementById('door').classList.add('open');
 document.getElementById('touch').style.opacity=0;
 setTimeout(function(){document.getElementById('door').style.display='none';document.getElementById('touch').style.display='none';},1400);
-playNewYear();
 startFireworks();
 document.getElementById('giftBox').innerHTML=
 "<p class='line gold'>🎉 HAPPY NEW YEAR 2027 🎉</p>"+
@@ -90,29 +91,6 @@ document.getElementById('giftBox').innerHTML=
 "<p class='line pink'>May sickness run away from your home ❤️</p>";
 var lines=document.querySelectorAll('.line');
 lines.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},i*900);});
-}
-var actx,mstep=0;
-function tone(freq,time,dur,vol,type){
-var o=actx.createOscillator(),g=actx.createGain();
-o.type=type||"triangle";o.frequency.value=freq;
-g.gain.setValueAtTime(0,time);
-g.gain.linearRampToValueAtTime(vol,time+0.03);
-g.gain.exponentialRampToValueAtTime(0.001,time+dur);
-o.connect(g);g.connect(actx.destination);o.start(time);o.stop(time+dur+0.05);
-}
-function playNewYear(){
-audio();
-var melody=[392,523.25,523.25,523.25,659.25,587.33,523.25,587.33,659.25,523.25,523.25,659.25,587.33,493.88,440,392,392,523.25,523.25,523.25,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,392];
-var bass=[261.63,329.63,392,329.63];
-function stepFn(){
-var t=actx.currentTime+0.05;
-tone(melody[mstep%melody.length],t,0.55,0.34,"triangle");
-tone(melody[mstep%melody.length]*2,t,0.35,0.10,"sine");
-if(mstep%4==0)tone(bass[Math.floor(mstep/4)%bass.length],t,1.4,0.22,"sine");
-if(mstep%8==0)tone(1567.98,t,0.8,0.12,"sine");
-mstep++;
-}
-stepFn();setInterval(stepFn,420);
 }
 var cv=document.getElementById('c'),x=cv.getContext('2d'),rockets=[],parts=[];
 function resize(){cv.width=innerWidth;cv.height=innerHeight;}
@@ -154,22 +132,23 @@ requestAnimationFrame(frame);
 }
 frame();
 }
+var actx;
 function audio(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx;}
 function whistle(){
 try{var a=audio(),o=a.createOscillator(),g=a.createGain();
 o.type="sine";o.frequency.setValueAtTime(700,a.currentTime);
 o.frequency.exponentialRampToValueAtTime(1800,a.currentTime+0.9);
-g.gain.setValueAtTime(0.035,a.currentTime);
+g.gain.setValueAtTime(0.03,a.currentTime);
 g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+0.95);
 o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+1);}catch(e){}
 }
 function boom(){
-try{var a=audio(),dur=1.4,buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=buf.getChannelData(0);
-for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,1.6)*(Math.random()>0.985?1:0.18);}
+try{var a=audio(),dur=1.2,buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=buf.getChannelData(0);
+for(var i=0;i<d.length;i++){var t=i/d.length;d[i]=(Math.random()*2-1)*Math.pow(1-t,1.6)*(Math.random()>0.985?1:0.15);}
 var src=a.createBufferSource();src.buffer=buf;
-var f=a.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(900,a.currentTime);
-f.frequency.exponentialRampToValueAtTime(90,a.currentTime+0.7);
-var g=a.createGain();g.gain.setValueAtTime(0.75,a.currentTime);
+var f=a.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(800,a.currentTime);
+f.frequency.exponentialRampToValueAtTime(90,a.currentTime+0.6);
+var g=a.createGain();g.gain.setValueAtTime(0.55,a.currentTime);
 g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+dur);
 src.connect(f);f.connect(g);g.connect(a.destination);src.start();}catch(e){}
 }
